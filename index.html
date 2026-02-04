@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAS 痛み評価ツール</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f9f9f9; }
+        h1 { text-align: center; color: #c0392b; }
+        .container { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 20px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="number"], input[type="date"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        .radio-group { display: flex; gap: 15px; }
+        
+        .slider-wrapper { margin: 40px auto; max-width: 600px; position: relative; }
+        input[type=range] { width: 100%; height: 2px; background: #333; outline: none; -webkit-appearance: none; cursor: pointer; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 24px; background: #e74c3c; cursor: pointer; }
+        
+        .vas-labels { display: flex; justify-content: space-between; font-size: 0.9em; font-weight: bold; }
+        .vas-ticks { display: flex; justify-content: space-between; position: relative; top: -14px; pointer-events: none; }
+        .tick { width: 2px; height: 14px; background: #333; }
+
+        .btn-container { text-align: center; margin-top: 40px; }
+        .submit-btn { background-color: #c0392b; color: white; border: none; padding: 15px 50px; font-size: 1.2em; font-weight: bold; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>VAS 痛み評価</h1>
+
+    <form action="https://formsubmit.co/yrclinicginza@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="VAS回答あり">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="container">
+            <div class="form-group">
+                <label>患者名</label>
+                <input type="text" name="患者名" required>
+            </div>
+            <div class="form-group">
+                <label>年齢</label>
+                <input type="number" name="年齢">
+            </div>
+            <div class="form-group">
+                <label>性別</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="性別" value="男性"> 男性</label>
+                    <label><input type="radio" name="性別" value="女性"> 女性</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>痛みの部位</label>
+                <input type="text" name="痛みの部位">
+            </div>
+            <div class="form-group">
+                <label>記入日</label>
+                <input type="date" name="記入日" id="entry_date">
+            </div>
+        </div>
+
+        <div class="container" style="padding: 40px 20px;">
+            <p style="text-align: center; margin-bottom: 40px;">下の直線をタップまたはスライドして、痛みの程度に合わせてください。</p>
+            
+            <div class="slider-wrapper">
+                <div class="vas-ticks"><div class="tick"></div><div class="tick"></div></div>
+                <!-- スライダーの値を隠しフィールドにセット -->
+                <input type="range" min="0" max="100" value="0" oninput="document.getElementById('vas_score').value=this.value">
+                <div class="vas-labels">
+                    <span>痛みなし<br>(No pain)</span>
+                    <span style="text-align: right;">最大の痛み<br>(Worst pain)</span>
+                </div>
+            </div>
+            
+            <!-- 送信用の隠しフィールド -->
+            <input type="hidden" name="VAS_Score" id="vas_score" value="0">
+        </div>
+
+        <div class="btn-container">
+            <button type="submit" class="submit-btn">送 信</button>
+        </div>
+    </form>
+
+    <script>
+        window.onload = function() { document.getElementById("entry_date").valueAsDate = new Date(); };
+    </script>
+</body>
+</html>
